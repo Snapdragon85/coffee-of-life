@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.border.LineBorder;
+
 import java.awt.*;
 
 public class MainWindow {
@@ -13,28 +15,44 @@ public class MainWindow {
         window.setResizable(false);
         window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         
+        int rows = 15;
+        int cols = 15;
+
+        int[][] matrix = {
+            {0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+        };
+
 
         JPanel mainPanel = new JPanel();
-        JPanel heading = new JPanel();
-        JPanel game = new JPanel();
+        mainPanel.setLayout(new GridLayout(rows, cols));
 
-        heading.setLayout(new GridBagLayout());
-        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-        
-        
-        JLabel header = new JLabel("Coffee's Game of Life");
-        header.setForeground(Color.YELLOW);
-
-
-        window.getContentPane().setBackground(Color.BLACK);
-        mainPanel.setOpaque(false);
-        heading.setOpaque(false);
-        game.setOpaque(false);
-
-
-        heading.add(header);
-        mainPanel.add(heading);
-        mainPanel.add(game);
+        for (int r = 0; r < rows; r++) {
+            for (int c= 0; c < cols; c++) {
+                JPanel cell = new JPanel();
+                
+                cell.setBorder(new LineBorder(Color.BLACK));
+                if (matrix[r][c] == 1) {
+                    cell.setBackground(Color.YELLOW);
+                }else {
+                    cell.setBackground(Color.WHITE);
+                }
+                mainPanel.add(cell);
+            }
+        }
 
         window.add(mainPanel);
 
