@@ -1,6 +1,4 @@
 import javax.swing.*;
-import javax.swing.border.LineBorder;
-
 import java.awt.*;
 
 public class MainWindow {
@@ -11,46 +9,58 @@ public class MainWindow {
         window = new JFrame();
 
         window.setTitle("Coffee's Game of Life");
-        window.setSize(500, 500);
+        window.setSize(700, 700);
         window.setResizable(false);
         window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         
-        int rows = 15;
-        int cols = 15;
+        int rows = 32;
+        int cols = 32;
 
-        int[][] matrix = {
-            {0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-        };
+        Color piss = Color.YELLOW;
 
+        boolean[][] matrix = new boolean[rows][cols];
+
+        matrix[0][1] = true;
+        matrix[1][2] = true;
+        matrix[2][0] = true;
+        matrix[2][1] = true;
+        matrix[2][2] = true;
 
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridLayout(rows, cols));
 
+        JButton[][] cells = new JButton[rows][cols];
+        
+
         for (int r = 0; r < rows; r++) {
-            for (int c= 0; c < cols; c++) {
-                JPanel cell = new JPanel();
+            for (int c = 0; c < cols; c++) {
+                String uniqueName = r + "_" + c;
+
+                JButton btn = new JButton();
                 
-                cell.setBorder(new LineBorder(Color.BLACK));
-                if (matrix[r][c] == 1) {
-                    cell.setBackground(Color.YELLOW);
-                }else {
-                    cell.setBackground(Color.WHITE);
+                if (matrix[r][c]) {
+                    btn.setBackground(piss);
                 }
-                mainPanel.add(cell);
+                btn.setFocusPainted(false);
+
+                btn.setName(uniqueName);
+
+                cells[r][c] = btn;
+                
+                btn.addActionListener(e -> {
+                    JButton src = (JButton) e.getSource();
+                    String[] coords = src.getName().split("_");
+                    if (matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])]) {
+                        cells[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])].setBackground(null);
+                        matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] = false;
+                    } else {
+                        cells[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])].setBackground(piss);
+                        matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] = true;
+                    }
+                });
+
+                cells[r][c] = btn;
+                mainPanel.add(btn);
             }
         }
 
