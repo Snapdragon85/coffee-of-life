@@ -25,12 +25,11 @@ public class MainWindow {
         matrix[2][0] = true;
         matrix[2][1] = true;
         matrix[2][2] = true;
-
+       
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridLayout(rows, cols));
 
         JButton[][] cells = new JButton[rows][cols];
-        
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -46,6 +45,8 @@ public class MainWindow {
                 btn.setName(uniqueName);
 
                 cells[r][c] = btn;
+
+                btn.getInputMap().put(KeyStroke.getKeyStroke("SPACE"), "none");
                 
                 btn.addActionListener(e -> {
                     JButton src = (JButton) e.getSource();
@@ -64,8 +65,17 @@ public class MainWindow {
             }
         }
 
-        window.add(mainPanel);
+        mainPanel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("SPACE"), "spacePressed");
 
+        mainPanel.getActionMap().put("spacePressed", new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                System.out.println("Space was Pressed");
+            }
+        });
+
+
+        window.add(mainPanel);
     }
 
     public void show() {
