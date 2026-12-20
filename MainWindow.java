@@ -4,6 +4,7 @@ import java.awt.*;
 public class MainWindow {
 
     private JFrame window;
+    boolean playing = false;
 
     public MainWindow() {
         window = new JFrame();
@@ -15,6 +16,7 @@ public class MainWindow {
         
         int rows = 32;
         int cols = 32;
+        
 
         Color piss = Color.YELLOW;
 
@@ -70,7 +72,16 @@ public class MainWindow {
         mainPanel.getActionMap().put("spacePressed", new AbstractAction() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
-                System.out.println("Space was Pressed");
+                if (playing) {
+                    playing = false;
+                    System.out.println("Playing: " + playing);
+
+                
+                }else if (!playing) {
+                    playing = true;
+                    System.out.println("Playing: " + playing);
+
+                }
             }
         });
 
