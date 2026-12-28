@@ -6,6 +6,8 @@ public class MainWindow {
     private JFrame window;
     boolean playing = false;
 
+
+
     public MainWindow() {
         window = new JFrame();
 
@@ -20,13 +22,14 @@ public class MainWindow {
 
         Color piss = Color.YELLOW;
 
-        boolean[][] matrix = new boolean[rows][cols];
+        int[][] matrix = new int[rows][cols];
+        int[][] newmatrix = new int[rows][cols];
 
-        matrix[0][1] = true;
-        matrix[1][2] = true;
-        matrix[2][0] = true;
-        matrix[2][1] = true;
-        matrix[2][2] = true;
+        matrix[0][1] = 1;
+        matrix[1][2] = 1;
+        matrix[2][0] = 1;
+        matrix[2][1] = 1;
+        matrix[2][2] = 1;
        
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridLayout(rows, cols));
@@ -39,7 +42,7 @@ public class MainWindow {
 
                 JButton btn = new JButton();
                 
-                if (matrix[r][c]) {
+                if (matrix[r][c] == 1) {
                     btn.setBackground(piss);
                 }
                 btn.setFocusPainted(false);
@@ -53,12 +56,12 @@ public class MainWindow {
                 btn.addActionListener(e -> {
                     JButton src = (JButton) e.getSource();
                     String[] coords = src.getName().split("_");
-                    if (matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])]) {
+                    if (matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] == 1) {
                         cells[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])].setBackground(null);
-                        matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] = false;
-                    } else {
+                        matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] = 0;
+                    } else if (matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] == 0){
                         cells[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])].setBackground(piss);
-                        matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] = true;
+                        matrix[Integer.parseInt(coords[0])][Integer.parseInt(coords[1])] = 1;
                     }
                 });
 
