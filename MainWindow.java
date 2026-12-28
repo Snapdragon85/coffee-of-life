@@ -1,10 +1,71 @@
 import javax.swing.*;
 import java.awt.*;
 
+
 public class MainWindow {
 
     private JFrame window;
     boolean playing = false;
+
+    int rows = 32;
+    int cols = 32;
+
+    int[][] matrix = new int[rows][cols];
+    int[][] newmatrix = new int[rows][cols];
+
+    public void update() {
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+
+                int alive = 0;
+
+                for (int X = -1; X <= 1; X++) {
+                    for (int Y = -1; Y <= 1; X++) {
+
+                        if (Y == 0 && X == 0) {
+                            continue;
+                        }
+                        
+                        int searchX = r + X;
+                        int searchY = c + Y;
+
+                        if (searchX < 0 || searchX >= rows || searchY < 0 || searchY >= cols) {
+                            continue;
+                        }
+                        if (matrix[searchX][searchY] == 1) {
+                            alive++;
+                        }
+
+                    } 
+
+                }
+
+                if (matrix[r][c] == 1) {
+                    if (alive == 2 || alive == 3) {
+                        newmatrix[r][c] = 1;
+                    } else {
+                        newmatrix[r][c] = 0;
+                    }
+                } else {
+                    if (alive == 3) {
+                        newmatrix[r][c] = 1;
+                    } else {
+                        newmatrix[r][c] = 0;
+                    }
+                }
+
+            }
+
+
+        }
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                matrix[r][c] = newmatrix[r][c];
+            }
+        }
+
+    }
 
 
 
@@ -16,14 +77,8 @@ public class MainWindow {
         window.setResizable(false);
         window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         
-        int rows = 32;
-        int cols = 32;
-        
 
         Color piss = Color.YELLOW;
-
-        int[][] matrix = new int[rows][cols];
-        int[][] newmatrix = new int[rows][cols];
 
         matrix[0][1] = 1;
         matrix[1][2] = 1;
@@ -87,6 +142,10 @@ public class MainWindow {
                 }
             }
         });
+
+        while (playing) {
+            update();
+        }
 
 
         window.add(mainPanel);
